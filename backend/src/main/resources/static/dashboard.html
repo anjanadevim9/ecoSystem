@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - GreenPoints</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #a8e063, #56ab2f);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .dashboard-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            width: 380px;
+            text-align: center;
+        }
+        h1, h2 { color: #2d572c; }
+        nav {
+            margin-top: 20px;
+        }
+        nav a {
+            color: #56ab2f;
+            margin: 0 10px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        nav a:hover { text-decoration: underline; }
+        #user-info p {
+            margin: 6px 0;
+            font-size: 1.1rem;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard-container">
+    <h1>🌱 GreenPoints Dashboard</h1>
+    <div id="user-info"></div>
+
+    <nav>
+        <a href="users.html">👥 Users</a> |
+        <a href="rewards.html">🎁 Rewards</a> |
+        <a href="#" onclick="logout()">🚪 Logout</a>
+    </nav>
+</div>
+
+<script>
+    // ✅ Check login
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user) {
+        window.location.href = "login.html";
+    } else {
+        document.getElementById("user-info").innerHTML = `
+            <h2>Welcome, ${user.name}!</h2>
+            <p>Email: ${user.email}</p>
+            <p>Points: <b>${user.points}</b></p>
+        `;
+    }
+
+    function logout() {
+        localStorage.removeItem("user"); // ✅ clear session
+        window.location.href = "login.html"; // ✅ redirect
+    }
+</script>
+</body>
+</html>

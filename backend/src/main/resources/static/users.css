@@ -1,0 +1,118 @@
+/* General Page */
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #a8e063, #56ab2f);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.container {
+    background: #fff;
+    padding: 2rem;
+    margin-top: 40px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 800px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+h1 {
+    text-align: center;
+    color: #2d572c;
+    margin-bottom: 20px;
+}
+
+/* Form */
+form {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+button {
+    padding: 10px 16px;
+    background: #56ab2f;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #2d572c;
+}
+
+/* Table */
+table {
+    margin-top: 20px;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid #eee;
+    padding: 12px;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+th {
+    background-color: #dfffd6;
+    color: #2d572c;
+}
+
+tr:nth-child(even) {
+    background: #f9fff9;
+}
+
+tr:hover {
+    background: #f1ffe6;
+}
+
+/* Delete Button */
+button.deleteBtn {
+    background-color: #e63946;
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    transition: 0.3s ease;
+}
+
+button.deleteBtn:hover {
+    background-color: #a4161a;
+}
+
+/* Navigation */
+nav {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+nav a {
+    margin: 0 12px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #56ab2f;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}

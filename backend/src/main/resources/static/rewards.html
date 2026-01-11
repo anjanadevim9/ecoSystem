@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Green Point Rewards</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>🌱 Green Point Rewards</h1>
+
+<form id="rewardForm">
+    <input type="text" id="name" placeholder="Enter reward name" required>
+    <button type="submit">Add Reward</button>
+</form>
+<nav>
+    <a href="dashboard.html">🏠 Dashboard</a> |
+    <a href="users.html">👥 Users</a> |
+    <a href="rewards.html">🎁 Rewards</a> |
+    <a href="#" onclick="logout()">🚪 Logout</a>
+</nav>
+
+
+<ul id="rewardList"></ul>
+
+<!-- Link your JS file -->
+<script src="rewards.js"></script>
+<script>
+    function logout() {
+        localStorage.removeItem("user");
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - GreenPoints</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="register-container">
+    <h2>🌱 GreenPoints Register</h2>
+    <form id="registerForm">
+        <input type="text" id="name" placeholder="Full Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit">Register</button>
+    </form>
+    <p id="message"></p>
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+</div>
+
+<script>
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        fetch("http://localhost:8080/api/users", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, email, password, points: 0 })
+        })
+            .then(res => {
+                if (!res.ok) throw new Error("Failed to register");
+                return res.json();
+            })
+            .then(user => {
+                // ✅ Save new user in localStorage (auto-login)
+                localStorage.setItem("user", JSON.stringify(user));
+
+                // ✅ Go directly to dashboard
+                window.location.href = "dashboard.html";
+            })
+            .catch(err => {
+                document.getElementById("message").style.color = "red";
+                document.getElementById("message").textContent = "❌ Registration failed. Try another email.";
+            });
+    });
+</script>
+</body>
+</html>
